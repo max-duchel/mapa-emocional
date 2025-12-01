@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Mapa de nuestros viajes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Fuente juguetona -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Leaflet (mapa) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+
+<body>
+    <!-- Pantalla de contraseña -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-card">
+            <h1>Mapa emocional</h1>
+            <p>Introduce la contraseña para entrar a nuestros recuerdos 💌</p>
+            <input type="password" id="auth-input" placeholder="Contraseña" />
+            <p class="auth-hint">(Pista: una fecha importante…)</p>
+            <button id="auth-button" class="btn-primary">Entrar</button>
+            <p id="auth-error" class="auth-error"></p>
+        </div>
+    </div>
+
+    <!-- Contenido real de la app -->
+    <div id="app-content" class="app-content hidden">
+        <header class="app-header">
+            <h1>Nuestros viajes</h1>
+            <p>Los lugares que hemos vivido juntos</p>
+        </header>
+
+        <main class="app-layout">
+            <!-- Panel lateral (izquierda) -->
+            <aside class="info-panel">
+                <div class="intro-card">
+                    <h2>Lugares</h2>
+                    <p>
+                        Haz clic en un lugar del listado o en el mapa para ver su ficha
+                        y después abre la galería con <strong>“Ver recuerdos”</strong> 💕
+                    </p>
+                </div>
+
+                <div class="visited-counter">
+                    Has visitado
+                    <span id="visited-count">0</span> /
+                    <span id="total-count">0</span> lugares ✨
+                </div>
+
+                <ul id="trip-list" class="trip-list">
+                    <!-- Se rellena desde app.js usando los datos de data.js -->
+                </ul>
+
+                <div id="final-message" class="final-message">
+                    <h3>Has desbloqueado todos nuestros lugares ✨</h3>
+                    <p>
+                        Gracias por caminar conmigo por cada rincón de este mapa
+                        (y de la vida). Te quiero ❤️
+                    </p>
+                </div>
+            </aside>
+
+            <!-- Panel del mapa (derecha) -->
+            <section class="map-panel">
+                <div id="map"></div>
+
+                <!-- AÑADIDO TEMA DEL MAPA -->
+                <!-- <div id="theme-selector"
+                    style="padding:10px;background:white;position:absolute;top:10px;left:10px;z-index:999;border-radius:8px;">
+                    <label>Tema del mapa:</label>
+                    <select id="mapTheme">
+                        <option value="light_all">Carto Light</option>
+                        <option value="dark_all">Carto Dark</option>
+                        <option value="rastertiles/voyager">Carto Voyager</option>
+                        <option value="rastertiles/voyager_nolabels">Voyager sin etiquetas</option>
+                        <option value="rastertiles/voyager_labels_under">Voyager labels under</option>
+                        <option value="rastertiles/light_nolabels">Light sin etiquetas</option>
+                        <option value="rastertiles/dark_nolabels">Dark sin etiquetas</option>
+                    </select>
+                </div> -->
+
+
+                <!-- Tarjeta previa al abrir la galería -->
+                <div id="place-preview" class="place-preview hidden">
+                    <button id="place-preview-close" class="place-preview-close" aria-label="Cerrar ficha">
+                        ×
+                    </button>
+                    <h2 id="place-preview-title"></h2>
+                    <p id="place-preview-location" class="place-preview-location"></p>
+                    <p id="place-preview-description" class="place-preview-description"></p>
+                    <button id="open-gallery" class="btn-primary">
+                        Ver recuerdos
+                    </button>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Modal de galería -->
+        <div id="gallery-modal" class="modal-overlay">
+            <div class="modal">
+                <button id="modal-close" class="modal-close" aria-label="Cerrar galería">
+                    ×
+                </button>
+
+                <header class="modal-header">
+                    <h2 id="gallery-title">Título lugar</h2>
+                    <p id="gallery-location">Ubicación</p>
+                </header>
+
+                <div class="modal-body">
+                    <div class="main-image-wrapper">
+                        <img id="gallery-main-image" src="" alt="" />
+                        <p id="gallery-caption" class="gallery-caption"></p>
+                    </div>
+
+                    <div class="thumbs-container" id="gallery-thumbs">
+                        <!-- Miniaturas generadas desde app.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet (mapa) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Tus scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
